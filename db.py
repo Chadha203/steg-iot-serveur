@@ -70,12 +70,14 @@ def initialiser(chemin):
     conn.executescript(SCHEMA)
     # Premier démarrage : création du compte administrateur par défaut
     if conn.execute("SELECT COUNT(*) FROM utilisateurs").fetchone()[0] == 0:
+        import os
         from werkzeug.security import generate_password_hash
+        mdp_admin = os.environ.get("ADMIN_PASSWORD", "admin123")
         conn.execute(
             "INSERT INTO utilisateurs (identifiant, nom, mot_de_passe, role, doit_changer, cree_le) "
             "VALUES (?,?,?,?,1,?)",
-            ("admin", "Administrateur", generate_password_hash("admin123"), "admin", time.time()))
-        print("[STEG IoT] Compte créé : identifiant 'admin', mot de passe 'admin123' (à changer !)")
+            ("admin", "Administrateur", generate_password_hash(mdp_admin), "admin", time.time()))
+        print("[STEG IoT] Compte admin cree")
     conn.commit()
     conn.close()
 
