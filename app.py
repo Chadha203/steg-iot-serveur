@@ -34,7 +34,9 @@ _echecs_login = {}          # ip -> [nb_echecs, bloque_jusqu_a]
 
 # ---------------------------------------------------------------- sécurité session
 def cle_secrete():
-    """Clé de signature des cookies, générée une fois puis conservée."""
+    """Clé de signature des cookies (variable SECRET_KEY sur Render)."""
+    if os.environ.get("SECRET_KEY"):
+        return os.environ["SECRET_KEY"]
     if not os.path.exists(SECRET_PATH):
         with open(SECRET_PATH, "w") as f:
             f.write(secrets.token_hex(32))
@@ -50,7 +52,11 @@ app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax")
 # ---------------------------------------------------------------- config / base
 def charger_config():
     with open(CONFIG_PATH, encoding="utf-8") as f:
-        return json.load(f)
+        cfg = json.load(f)
+    # Sur Render, la clé API est une variable secrète (pas dans GitHub)
+    if os.environ.get("API_KEY"):
+        cfg["api_key"] = os.environ["API_KEY"]
+    return cfg
 
 
 def sauver_config(cfg):
@@ -379,10 +385,10 @@ def tache_fond():
 
 print("=" * 60)
 print("[STEG IoT] VERSION 3 (avec logo) - dossier :", BASE)
-print("[STEG IoT] Ouvrir : http://127.0.0.1:5000   (admin / admin123)")
+print("[STEG IoT] Serveur demarre")
 print("=" * 60)
 db.initialiser(DB_PATH)
 threading.Thread(target=tache_fond, daemon=True).start()
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, threaded=True)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)), threaded=True)
