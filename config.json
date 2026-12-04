@@ -1,0 +1,38 @@
+{
+  "api_key": "1234",
+  "puissance_souscrite_kva": 3,
+  "budget_mensuel_dt": 60,
+  "seuil_jour_kwh": 8,
+  "retention_mesures_jours": 30,
+
+  "seuils": {
+    "tension_min_v": 207,
+    "tension_max_v": 253,
+    "frequence_min_hz": 49.5,
+    "frequence_max_hz": 50.5,
+    "surcharge_ratio": 0.9,
+    "fp_min": 0.85,
+    "perte_communication_s": 60,
+    "veille_w": 60
+  },
+
+  "tarif_steg": {
+    "_note": "Tarif basse tension résidentiel (grille en vigueur depuis mai 2022). Montants en DT. A vérifier/ajuster avec votre propre facture STEG.",
+    "redevance_puissance_dt_par_kva_mois": 0.700,
+    "economique": {
+      "kva_max": 2,
+      "kwh_max": 100,
+      "tranches": [[50, 0.062], [100, 0.096]]
+    },
+    "normal": {
+      "tranches": [[200, 0.176], [300, 0.218], [500, 0.341], [null, 0.414]]
+    },
+    "tva_bas": 0.07,
+    "tva_haut": 0.13,
+    "seuil_tva_kwh": 300,
+    "cl_dt_par_kwh": 0.005,
+    "fte_dt_par_kwh": 0.005,
+    "fte_exoneration_kwh": 100,
+    "frais_fixes_dt_mois": 0.0
+  }
+}
